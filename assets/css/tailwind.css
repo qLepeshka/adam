@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+
+@config '../../tailwind.config.ts';
+
+@utility card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  will-change: transform;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  outline: none;
+}
+
+.ux-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.ux-sheen::before {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 65%,
+    transparent 100%
+  );
+  transform: translateX(-55%) rotate(10deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ux-sheen:hover::before {
+    opacity: 1;
+    animation: sheen-sweep 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes sheen-sweep {
+  from {
+    transform: translateX(-55%) rotate(10deg);
+  }
+  to {
+    transform: translateX(55%) rotate(10deg);
+  }
+}
+
+.card-interactive .card-glow-white {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-interactive:hover .card-glow-white {
+  opacity: 1;
+}
+
+/* эти правила тоже лучше держать на верхнем уровне (можно без @layer) */
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.12);
+}
+
+.card-interactive:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.card-interactive:focus-visible {
+  box-shadow:
+    0 18px 52px rgba(0, 0, 0, 0.12),
+    0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.card-interactive .card-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-interactive:hover .card-glow {
+  opacity: 1;
+}
+
+.card-interactive .card-sheen {
+  position: absolute;
+  top: 0;
+  left: -6rem;
+  height: 100%;
+  width: 6rem;
+  transform: rotate(12deg);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    left 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.card-interactive:hover .card-sheen {
+  left: 110%;
+  opacity: 1;
+}
+
+@theme {
+  /* Курсоры (уже есть в вашем коде - оставляем) */
+  --cursor-pointer: pointer;
+  --cursor-not-allowed: not-allowed;
+  --cursor-default: default;
+  --cursor-move: move;
+  --cursor-grab: grab;
+  --cursor-grabbing: grabbing;
+  --cursor-crosshair: crosshair;
+  --cursor-text: text;
+  --cursor-cell: cell;
+  --cursor-wait: wait;
+  --cursor-help: help;
+  --cursor-progress: progress;
+  --cursor-none: none;
+  --cursor-context-menu: context-menu;
+  --cursor-alias: alias;
+  --cursor-copy: copy;
+  --cursor-no-drop: no-drop;
+  --cursor-zoom-in: zoom-in;
+  --cursor-zoom-out: zoom-out;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Мобилки: скрываем визуальный скроллбар страницы, скролл работает */
+  html,
+  body {
+    scrollbar-width: none;
+  }
+
+  body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+/* 2. Стили для кнопок (без @layer) */
+button,
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+[role='button'] {
+  cursor: pointer !important;
+}
+
+button:disabled,
+input[type='button']:disabled,
+input[type='submit']:disabled,
+input[type='reset']:disabled,
+[role='button'][aria-disabled='true'] {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
+
+a[role='button'] {
+  cursor: pointer !important;
+}
+
+.btn,
+[class*='btn-'] {
+  cursor: pointer !important;
+}
+
+/* 3. Классы-помощники (оставляем) */
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+.cursor-default {
+  cursor: default !important;
+}
+
+.cursor-move {
+  cursor: move !important;
+}
+
+.cursor-grab {
+  cursor: grab !important;
+}
+
+.cursor-grabbing {
+  cursor: grabbing !important;
+}
+
+.cursor-crosshair {
+  cursor: crosshair !important;
+}
+
+.cursor-text {
+  cursor: text !important;
+}
+
+.cursor-cell {
+  cursor: cell !important;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.text-security {
+  font-family: 'text-security-disc', system-ui; /* специальный шрифт с символами кружков */
+  -webkit-text-security: disc; /* для Chrome, Safari, Edge */
+}
+
+/*
+  Почему overflow-x: hidden на html/body, а НЕ в layout-wrapper:
+
+  - На мобилках периодически появляется горизонтальный скролл из-за "выползания" контента
+    (длинные строки, изображения/блоки, 100vw, особенности flex/grid и т.п.).
+  - Раньше это гасили через overflow-x-hidden на корневом контейнере layout,
+    но это ломало position: sticky у навигации (и потенциально у других липких элементов),
+    потому что sticky чувствителен к overflow у родителей.
+  - Поэтому горизонтальный overflow скрываем на уровне страницы (html/body),
+    а layout-wrapper оставляем без overflow, чтобы sticky работал корректно.
+*/
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}

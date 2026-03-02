@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 1) Prefer pnpm if it exists
+if command -v pnpm >/dev/null 2>&1; then
+  pnpm lint-staged
+  exit $?
+fi
+
+# 2) Fallback to npx (works if npm is available)
+if command -v npx >/dev/null 2>&1; then
+  echo "[husky] pnpm not found, using npx lint-staged"
+  npx --no-install lint-staged 2>/dev/null || npx lint-staged
+  exit $?
+fi
+
+# 3) No pnpm/npx -> do not block commit (but warn)
+echo "[husky] WARNING: pnpm/npx not found, skipping lint-staged"
+exit 0

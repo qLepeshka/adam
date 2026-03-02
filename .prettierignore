@@ -1,0 +1,39 @@
+# Dependencies / build
+node_modules/
+.nuxt/
+.output/
+dist/
+build/
+coverage/
+.vite/
+.nitro/
+.output
+coverage
+*.log
+pnpm-debug.log*
+
+# Caches
+.cache/
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Lockfiles (обычно не форматируют)
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Generated / bundles
+*.min.*
+*.map
+
+# Static / binaries
+public/**/*.ico
+public/**/*.png
+public/**/*.jpg
+public/**/*.jpeg
+public/**/*.webp
+public/**/*.svg
+
+# Misc
+*.log

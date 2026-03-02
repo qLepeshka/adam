@@ -1,0 +1,62 @@
+/* Базовые переходы для страниц */
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.4s;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Переходы для layout (опционально) */
+.layout-enter-active,
+.layout-leave-active {
+  transition: all 0.4s;
+}
+.layout-enter-from,
+.layout-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.scale-leave-active {
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.scale-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.rotate-leave-active {
+  transition: all 0.7s ease;
+}
+.rotate-leave-to {
+  opacity: 0;
+  transform: rotate(15deg) scale(0.9);
+}
+
+/* Анимация раскрытия/сворачивания секций аккордеона (конструктор упражнений) */
+.acc-enter-active,
+.acc-leave-active {
+  transition:
+    max-height 260ms ease,
+    opacity 220ms ease,
+    transform 220ms ease;
+  overflow: hidden;
+  will-change: max-height, opacity, transform;
+}
+
+.acc-enter-from,
+.acc-leave-to {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.acc-enter-to,
+.acc-leave-from {
+  max-height: 900px;
+  opacity: 1;
+  transform: translateY(0);
+}
