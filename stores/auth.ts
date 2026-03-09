@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia';
 
+import type {GrammarResult} from '~/types/test';
+
 /**
  * @file stores/auth.ts
  * @description
@@ -88,6 +90,7 @@ export type UserData = {
   lastName?: string;
   age?: number;
   avatar?: string | null;
+  grammarResult?: GrammarResult;
 };
 
 export type AuthPayload = {
@@ -95,7 +98,6 @@ export type AuthPayload = {
   tokenJitsi: string;
   user: UserData;
 };
-
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     token: null as string | null,

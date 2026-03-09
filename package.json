@@ -44,7 +44,8 @@
     "socket.io-client": "4.8.3",
     "v-calendar": "3.1.2",
     "vue": "3.5.28",
-    "vue-konva": "3.3.0"
+    "vue-konva": "3.3.0",
+    "vue-router": "^5.0.3"
   },
   "devDependencies": {
     "@fontsource/inter": "5.2.8",

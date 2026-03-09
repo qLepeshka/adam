@@ -6,6 +6,7 @@ type MenuState = {
   isMobileMenuOpen: boolean; /** Открыто ли мобильное меню. */
 };
 
+
 export const useMenuStore = defineStore('menu', {
   state: (): MenuState => ({
     loadingCount: 0,
