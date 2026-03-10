@@ -39,6 +39,7 @@
       </div>
     </div>
 
+
     <!-- нижний промо-блок -->
     <div class="mt-20 max-w-[780px]">
       <div class="text-[24px] font-bold text-[#232323]">Хватит гадать — пора проверить!</div>
